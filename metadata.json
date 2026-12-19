@@ -1,0 +1,6 @@
+{
+  "name": "Qurifolio — Anthony UI/UX Designer Portfolio",
+  "description": "Personal UI/UX designer portfolio for Anthony featuring interactive case studies, design services, articles, CV preview, and project inquiry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

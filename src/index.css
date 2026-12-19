@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #F3EFEA;
+  --color-canvas-dark: #141414;
+  --color-ink: #171717;
+  --color-accent: #FF8A00;
+  --color-accent-hover: #E57A00;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F3EFEA;
+    color: #171717;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.hero-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+}
+
+.hero-photo-overlay-text {
+  color: rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+}
+
+@media (max-width: 640px) {
+  .hero-stroke-text {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9);
+  }
+  .hero-photo-overlay-text {
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.96);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+@keyframes mouseWheel {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 0.45;
+  }
+}
+
+.animate-mouse-wheel {
+  animation: mouseWheel 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-slow,
+  .animate-mouse-wheel {
+    animation: none;
+  }
+}
